@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Бар • Меню + Закупки</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            font-family: 'Times New Roman', serif;
+            color: #f0e6d0;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 30% 30%, #1a1a1a 0%, #000 100%);
+        }
+
+        .tabs {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-button {
+            background: #1f1a12;
+            border: 2px solid #bf9b30;
+            color: #f0e6d0;
+            font-family: 'Times New Roman', serif;
+            font-size: 1.1rem;
+            padding: 10px 20px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            border-radius: 40px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            flex: 0 1 auto;
+        }
+
+            .tab-button:hover {
+                background: #b33e3e;
+                border-color: #ffd966;
+                color: #000;
+            }
+
+            .tab-button.active {
+                background: #bf9b30;
+                border-color: #b33e3e;
+                color: #0a0a0a;
+                font-weight: 700;
+            }
+
+        .tab-content {
+            display: none;
+            background: rgba(10, 10, 10, 0.95);
+            border: 2px solid #bf9b30;
+            box-shadow: 0 0 30px rgba(191, 155, 48, 0.2), inset 0 0 20px rgba(191, 48, 48, 0.1);
+            padding: 24px;
+            backdrop-filter: blur(2px);
+            border-radius: 8px;
+        }
+
+            .tab-content.active {
+                display: block;
+            }
+
+        .menu::before, .shopping::before {
+            content: '';
+            display: block;
+            height: 4px;
+            background: linear-gradient(90deg, #bf9b30, #ffd966, #bf9b30);
+            width: 100%;
+            margin-bottom: 24px;
+            border-radius: 4px;
+        }
+
+        h1 {
+            font-family: 'Times New Roman', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-align: center;
+            color: #bf9b30;
+            text-shadow: 0 0 8px #9e7b2a, 0 2px 2px #000;
+            margin-bottom: 8px;
+            word-break: break-word;
+        }
+
+        .subhead {
+            text-align: center;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            color: #b33e3e;
+            font-style: italic;
+            border-top: 1px dashed #bf9b30;
+            border-bottom: 1px dashed #bf9b30;
+            padding: 10px 0;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px 16px;
+        }
+
+        .category {
+            border-left: 2px solid #b33e3e;
+            padding-left: 16px;
+            transition: all 0.2s ease;
+            break-inside: avoid;
+        }
+
+            .category:hover {
+                border-left-color: #bf9b30;
+            }
+
+            .category h2 {
+                font-family: 'Times New Roman', serif;
+                font-size: 1.6rem;
+                font-weight: 600;
+                color: #bf9b30;
+                margin-bottom: 16px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                border-bottom: 1px solid #b33e3e;
+                padding-bottom: 6px;
+                display: inline-block;
+            }
+
+        .cocktail {
+            margin-bottom: 20px;
+        }
+
+        .cocktail-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #f0e0b0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 8px;
+            border-bottom: 1px dotted #4a3c1e;
+            padding-bottom: 4px;
+            margin-bottom: 6px;
+        }
+
+            .cocktail-name i {
+                font-size: 0.8rem;
+                color: #b33e3e;
+                font-style: normal;
+            }
+
+        .flavors {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-left: auto;
+        }
+
+        .flavor-tag {
+            font-size: 0.9rem;
+            background: #2a231a;
+            border-radius: 20px;
+            padding: 2px 8px;
+            border: 1px solid #b33e3e;
+            cursor: help;
+        }
+
+        .ingredients {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: #c0b8a8;
+            margin-left: 4px;
+        }
+
+            .ingredients span {
+                color: #bf9b30;
+                font-weight: 500;
+            }
+
+        .price-tag {
+            display: inline-block;
+            background: #1f1a12;
+            color: #ffd966;
+            border: 1px solid #b33e3e;
+            border-radius: 20px;
+            padding: 2px 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .legend {
+            margin-top: 30px;
+            padding: 16px;
+            background: #1a150e;
+            border: 1px dashed #bf9b30;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 20px;
+            transition: 0.2s;
+        }
+
+            .legend-item:hover {
+                background: #b33e3e;
+                color: #000;
+            }
+
+            .legend-item span:first-child {
+                font-size: 1.1rem;
+            }
+
+        .special {
+            margin-top: 30px;
+            padding: 16px 20px;
+            background: #0f0c08;
+            border: 1px solid #b33e3e;
+            box-shadow: inset 0 0 25px rgba(191, 155, 48, 0.15);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border-radius: 8px;
+        }
+
+            .special .label {
+                font-size: 1.4rem;
+                color: #bf9b30;
+                text-transform: uppercase;
+                letter-spacing: 4px;
+                font-weight: 600;
+            }
+
+            .special .item {
+                font-size: 1.3rem;
+                color: #f0e6d0;
+                font-style: italic;
+            }
+
+                .special .item span {
+                    color: #b33e3e;
+                    font-weight: 700;
+                }
+
+        .footer {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: #7a6b48;
+            border-top: 1px solid #2f2a1f;
+            padding-top: 16px;
+        }
+
+            .footer .signature {
+                font-family: 'Courier New', monospace;
+                color: #b33e3e;
+                letter-spacing: 2px;
+            }
+
+        .disclaimer {
+            text-align: right;
+            font-size: 0.7rem;
+            color: #5a4f38;
+            margin-top: 8px;
+        }
+
+        .flavor-list {
+            margin-top: 20px;
+            padding: 16px;
+            background: #2a231a;
+            border-left: 3px solid #bf9b30;
+            border-radius: 8px;
+            display: none;
+        }
+
+            .flavor-list.active {
+                display: block;
+            }
+
+            .flavor-list h3 {
+                color: #bf9b30;
+                font-size: 1.3rem;
+                margin-bottom: 12px;
+            }
+
+            .flavor-list ul {
+                list-style: none;
+                columns: 2;
+            }
+
+            .flavor-list li {
+                margin-bottom: 8px;
+                color: #f0e0b0;
+                font-size: 1rem;
+            }
+
+                .flavor-list li span {
+                    color: #b33e3e;
+                    margin-right: 8px;
+                }
+
+        /* Стили для страницы закупок */
+        .shopping-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .shopping-category {
+            margin-bottom: 20px;
+        }
+
+            .shopping-category h2 {
+                font-family: 'Times New Roman', serif;
+                font-size: 1.6rem;
+                color: #bf9b30;
+                border-bottom: 2px solid #b33e3e;
+                padding-bottom: 6px;
+                margin-bottom: 16px;
+                text-transform: uppercase;
+            }
+
+        .shopping-item {
+            background: #1a150e;
+            border-left: 3px solid #b33e3e;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            transition: 0.2s;
+            cursor: pointer;
+            position: relative;
+            border-radius: 0 8px 8px 0;
+        }
+
+            .shopping-item:hover {
+                border-left-color: #bf9b30;
+                background: #241e14;
+            }
+
+            .shopping-item.purchased {
+                background: #0f2a0f;
+                border-left-color: #2e7d32;
+                opacity: 0.8;
+            }
+
+                .shopping-item.purchased .shopping-item-header h3 {
+                    text-decoration: line-through;
+                    color: #8bc34a;
+                }
+
+                .shopping-item.purchased .shopping-item-header .price {
+                    background: #1e3a1e;
+                    border-color: #2e7d32;
+                    color: #a5d6a7;
+                }
+
+                .shopping-item.purchased .used-in span {
+                    background: #1e3a1e;
+                    border-color: #2e7d32;
+                    color: #a5d6a7;
+                }
+
+                .shopping-item.purchased::after {
+                    content: "✓";
+                    position: absolute;
+                    top: 8px;
+                    right: 12px;
+                    font-size: 1.5rem;
+                    color: #2e7d32;
+                    font-weight: bold;
+                }
+
+        .shopping-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+            .shopping-item-header h3 {
+                font-size: 1.3rem;
+                color: #f0e0b0;
+                font-weight: 600;
+            }
+
+            .shopping-item-header .price {
+                font-size: 1.1rem;
+                color: #ffd966;
+                background: #2a231a;
+                padding: 4px 12px;
+                border-radius: 30px;
+                border: 1px solid #bf9b30;
+            }
+
+        .shopping-item-desc {
+            font-size: 0.85rem;
+            color: #c0b8a8;
+            margin-bottom: 8px;
+        }
+
+        .used-in {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+            .used-in span {
+                background: #2a231a;
+                color: #bf9b30;
+                border: 1px solid #b33e3e;
+                border-radius: 20px;
+                padding: 3px 12px;
+                font-size: 0.75rem;
+            }
+
+        .total-sum {
+            margin-top: 24px;
+            text-align: right;
+            font-size: 1.6rem;
+            color: #ffd966;
+            border-top: 2px solid #bf9b30;
+            padding-top: 16px;
+        }
+
+            .total-sum span {
+                color: #b33e3e;
+                font-weight: 700;
+            }
+
+        .purchased-sum {
+            margin-top: 12px;
+            text-align: right;
+            font-size: 1.3rem;
+            color: #8bc34a;
+            border-top: 1px dashed #2e7d32;
+            padding-top: 12px;
+        }
+
+            .purchased-sum span {
+                color: #ffd966;
+                font-weight: 600;
+            }
+
+        .reset-button {
+            background: #b33e3e;
+            color: #f0e6d0;
+            border: none;
+            padding: 8px 20px;
+            font-size: 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-bottom: 16px;
+            border: 1px solid #bf9b30;
+            transition: 0.2s;
+        }
+
+            .reset-button:hover {
+                background: #bf9b30;
+                color: #0a0a0a;
+            }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .category h2 {
+                font-size: 1.4rem;
+            }
+
+            .cocktail-name {
+                font-size: 1.1rem;
+            }
+
+            .flavor-tag {
+                font-size: 0.8rem;
+            }
+
+            .special .label {
+                font-size: 1.2rem;
+            }
+
+            .special .item {
+                font-size: 1.1rem;
+            }
+
+            .tab-button {
+                font-size: 0.9rem;
+                padding: 8px 16px;
+            }
+
+            .flavor-list ul {
+                columns: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="tabs">
+        <div class="tab-buttons">
+            <button class="tab-button active" onclick="openTab(event, 'menu')">🍸 Меню коктейлей</button>
+            <button class="tab-button" onclick="openTab(event, 'shopping')">🛒 Список закупок</button>
+        </div>
+
+        <!-- СТРАНИЦА 1: МЕНЮ -->
+        <div id="menu" class="tab-content active menu">
+            <h1>BAR • NOIR</h1>
+            <div class="subhead">Gold Label • Since 2026</div>
+
+            <div class="grid">
+                <!-- ВИСКИ / КЛАССИКА -->
+                <div class="category">
+                    <h2>🥃 Виски & Классика</h2>
+
+                    <div class="cocktail">
+                        <div class="cocktail-name">
+                            Old Fashioned
+                            <i>✦ classic</i>
+                            <span class="flavors">
+                                <span class="flavor-tag" title="Горький">😖</span>
+                                <span class="flavor-tag" title="Пряный">🌶️</span>
+                                <span class="flavor-tag" title="Сладкий">🍯</span>
+                            </span>
+                        </div>
+                        <div class="ingredients"><span>50 мл</span> виски · <span>7 мл</span> сахарный сироп · <span>2 дэша</span> ангостура · апельсиновая цедра</div>
+                        <div class="price-tag">≈ 215 ₽</div>
+                    </div>
+
+                    <div class="cocktail">
+                        <div class="cocktail-name">
+                            New York Sour
+                            <i>✦ red float</i>
+                            <span class="flavors">
+                                <span class="flavor-tag" title="Кислый">🍋</span>
+                                <span class="flavor-tag" title="Ягодный">🍒</span>
+                                <span class="flavor-tag" title="Сладкий">🍯</span>
+                            </span>
+                        </div>
+                        <div class="ingredients"><span>50 мл</span> виски · <span>30 мл</span> лимон · <span>15 мл</span> сахарный сироп · <span>15 мл</span> яйцо · <span>15 мл</span> красное вино</div>
+                        <div class="price-tag">≈ 245 ₽</div>
+                    </div>
+
+                    <div class="cocktail">
+                        <div class="cocktail-name">
+                            Whiskey Sour
+                            <span class="flavors">
+                                <span class="flavor-tag" title="Кислый">🍋</span>
+                                <span class="flavor-tag" title="Сладкий">🍯</span>
+                                <span class="flavor-tag" title="Пряный">🌶️</span>
+                            </span>
+                        </div>
+                        <div class="ingredients"><span>50 мл</span> виски · <span>30 мл</span> лимон · <span>15 мл</span> сахарный сироп · <span>15 мл</span> яичный белок</div>
+                        <div class="price-tag">≈ 210 ₽</div>
+                    </div>
+                </div>
+
+                <!-- ТЕКИЛА -->
+                <div class="category">
+                    <h2>🌵 На текиле</h2>
+
+                    <div class="cocktail">
+                        <div class="cocktail-name">
+                            Margarita
+                            <span class="flavors">
+                                <span class="flavor-tag" title="Кислый">🍋</span>
+                                <span class="flavor-tag" title="Солёный">🧂</span>
+                                <span class="flavor-tag" title="Травянистый">🌵</span>
+                            </span>
+                        </div>
+                        <div class="ingredients"><span>50 мл</span> текила бланко · <span>20 мл</span> трипл сек · <span>30 мл</span> лайм · соль</div>
+                        <div class="price-tag">≈ 265 ₽</div>
+                    </div>
+
+                    <div class="cocktail">
+                        <div class="cocktail-name">
+                            Paloma
+                            <span class="flavors">
+                                <span class="flavor-tag" title="Кислый">🍋</span>
+                                <span class="flavor-tag" title="Фруктовый">🍊</span>
+                                <span class="flavor-tag" title="Солёный">🧂</span>
+                            </span>
+                        </div>
+                        <div class="ingredients"><span>50 мл</span> текила · <span>10 мл</span> лайм · грейпфрутовая сода (150 мл) · щепотка соли</div>
+                        <div class="price-tag">≈ 240 ₽</div>
+                    </div>
+
+                    <div class="cocktail">
+                        <div class="cocktail-name">
+                            Johnny Silverhand
+                            <span class="flavors">
+                                <span class="flavor-tag" title="Острый">🔥</span>
+                                <span class="flavor-tag" title="Пряный">🌶️</span>
+                                <span class="flavor-tag" title="Сладкий">🍯</span>
+                                <span class="flavor-tag" title="Горький">😖</span>
+                            </span>
+                        </div>
+                        <div class="ingredients"><span>60 мл</span> текила · <span>10 мл</span> сахарный сироп · <span>2 дэша</span> ангостура · <span>40 мл</span> пиво · чили-порошок · перец чили свежий</div>
+                        <div class="price-tag">≈ 285 ₽</div>
+                    </div>
+                </div>
+
+                <!-- ТРОПИЧЕСКИЕ / ТИКИ -->
+                <div class="category">
+                    <h2>🍹 Тики & Тропики</h2>
+
+                    <div class="cocktail">
+                        <div class="cocktail-name">
+                            Май Тай
+                            <span class="flavors">
+                                <span class="flavor-tag" title="Тропический">🍍</span>
+                                <span class="flavor-tag" title="Кислый">🍋</span>
+                                <span class="flavor-tag" title="Ореховый">🌰</span>
+                                <span class="flavor-tag" title="Сладкий">🍯</span>
+                            </span>
+                        </div>
+                        <div class="ingredients"><span>60 мл</span> тёмный ром · <span>15 мл</span> трипл сек · <span>30 мл</span> лайм · <span>15 мл</span> миндальный сироп · <span>7 мл</span> сахарный сироп · мята</div>
+                        <div class="price-tag">≈ 310 ₽</div>
+                    </div>
+
+                    <div class="cocktail">
+                        <div class="cocktail-name">
+                            Голубая лагуна
+                            <span class="flavors">
+                                <span class="flavor-tag" title="Сладкий">🍯</span>
+                                <span class="flavor-tag" title="Фруктовый">🍊</span>
+                                <span class="flavor-tag" title="Кислый">🍋</span>
+                            </span>
+                        </div>
+                        <div class="ingredients"><span>40 мл</span> водка · <span>20 мл</span> блю кюрасао · лимонад (150 мл) · лайм</div>
+                        <div class="price-tag">≈ 205 ₽</div>
+                    </div>
+                </div>
+
+                <!-- ДЖИН -->
+                <div class="category">
+                    <h2>🍸 На джине</h2>
+
+                    <div class="cocktail">
+                        <div class="cocktail-name">
+                            Gimlet
+                            <span class="flavors">
+                                <span class="flavor-tag" title="Кислый">🍋</span>
+                                <span class="flavor-tag" title="Травянистый">🌵</span>
+                                <span class="flavor-tag" title="Сладкий">🍯</span>
+                            </span>
+                        </div>
+                        <div class="ingredients"><span>60 мл</span> джин · <span>30 мл</span> лайм · <span>15 мл</span> сахарный сироп</div>
+                        <div class="price-tag">≈ 215 ₽</div>
+                    </div>
+
+                    <div class="cocktail">
+                        <div class="cocktail-name">
+                            White Lady
+                            <span class="flavors">
+                                <span class="flavor-tag" title="Кислый">🍋</span>
+                                <span class="flavor-tag" title="Травянистый">🌵</span>
+                                <span class="flavor-tag" title="Цветочный">🌸</span>
+                            </span>
+                        </div>
+                        <div class="ingredients"><span>40 мл</span> джин · <span>20 мл</span> трипл сек · <span>20 мл</span> лимон · <span>15 мл</span> яичный белок</div>
+                        <div class="price-tag">≈ 195 ₽</div>
+                    </div>
+
+                    <div class="cocktail">
+                        <div class="cocktail-name">
+                            Negroni (адаптация)
+                            <span class="flavors">
+                                <span class="flavor-tag" title="Горький">😖</span>
+                                <span class="flavor-tag" title="Травянистый">🌵</span>
+                                <span class="flavor-tag" title="Пряный">🌶️</span>
+                            </span>
+                        </div>
+                        <div class="ingredients"><span>30 мл</span> джин · <span>30 мл</span> красный вермут · <span>30 мл</span> трипл сек · апельсин</div>
+                        <div class="price-tag">≈ 210 ₽</div>
+                    </div>
+                </div>
+
+                <!-- АВТОРСКИЕ / ЯРКИЕ -->
+                <div class="category">
+                    <h2>🔥 Авторские</h2>
+
+                    <div class="cocktail">
+                        <div class="cocktail-name">
+                            Зелёная фея
+                            <span class="flavors">
+                                <span class="flavor-tag" title="Сладкий">🍯</span>
+                                <span class="flavor-tag" title="Травянистый">🌵</span>
+                                <span class="flavor-tag" title="Пряный">🌶️</span>
+                                <span class="flavor-tag" title="Кислый">🍋</span>
+                            </span>
+                        </div>
+                        <div class="ingredients"><span>15 мл</span> абсент · <span>15 мл</span> белый ром · <span>15 мл</span> текила · <span>15 мл</span> водка · <span>10 мл</span> блю кюрасао · <span>30 мл</span> дынный ликёр · <span>30 мл</span> лимон · <span>50 мл</span> энергетик</div>
+                        <div class="price-tag">≈ 365 ₽</div>
+                    </div>
+
+                    <div class="cocktail">
+                        <div class="cocktail-name">
+                            Espresso Martini
+                            <span class="flavors">
+                                <span class="flavor-tag" title="Кофейный">☕</span>
+                                <span class="flavor-tag" title="Сладкий">🍯</span>
+                                <span class="flavor-tag" title="Горький">😖</span>
+                            </span>
+                        </div>
+                        <div class="ingredients"><span>50 мл</span> водка · <span>30 мл</span> кофейный ликёр · <span>30 мл</span> эспрессо</div>
+                        <div class="price-tag">≈ 220 ₽</div>
+                    </div>
+
+                    <div class="cocktail">
+                        <div class="cocktail-name">
+                            Jäger Mule
+                            <span class="flavors">
+                                <span class="flavor-tag" title="Пряный">🌶️</span>
+                                <span class="flavor-tag" title="Имбирный">🫚</span>
+                                <span class="flavor-tag" title="Кислый">🍋</span>
+                            </span>
+                        </div>
+                        <div class="ingredients"><span>40 мл</span> Jägermeister · <span>20 мл</span> лайм · имбирный эль (120 мл)</div>
+                        <div class="price-tag">≈ 195 ₽</div>
+                    </div>
+
+                    <div class="cocktail">
+                        <div class="cocktail-name">
+                            Long Island (no vodka)
+                            <span class="flavors">
+                                <span class="flavor-tag" title="Сладкий">🍯</span>
+                                <span class="flavor-tag" title="Кислый">🍋</span>
+                                <span class="flavor-tag" title="Пряный">🌶️</span>
+                            </span>
+                        </div>
+                        <div class="ingredients"><span>20 мл</span> джин · <span>20 мл</span> ром · <span>20 мл</span> текила · <span>20 мл</span> трипл сек · <span>30 мл</span> лимон · кола (80 мл)</div>
+                        <div class="price-tag">≈ 270 ₽</div>
+                    </div>
+
+                    <div class="cocktail">
+                        <div class="cocktail-name">
+                            Автомобильная бомба
+                            <span class="flavors">
+                                <span class="flavor-tag" title="Сливочный">🥛</span>
+                                <span class="flavor-tag" title="Кофейный">☕</span>
+                                <span class="flavor-tag" title="Пивной">🍺</span>
+                                <span class="flavor-tag" title="Сладкий">🍯</span>
+                            </span>
+                        </div>
+                        <div class="ingredients"><span>30 мл</span> виски · <span>30 мл</span> сливочный ликёр · <span>150 мл</span> стаут</div>
+                        <div class="price-tag">≈ 290 ₽</div>
+                    </div>
+
+                    <div class="cocktail">
+                        <div class="cocktail-name">
+                            B52
+                            <span class="flavors">
+                                <span class="flavor-tag" title="Сливочный">🥛</span>
+                                <span class="flavor-tag" title="Кофейный">☕</span>
+                                <span class="flavor-tag" title="Сладкий">🍯</span>
+                                <span class="flavor-tag" title="Фруктовый">🍊</span>
+                            </span>
+                        </div>
+                        <div class="ingredients"><span>15 мл</span> кофейный ликёр · <span>15 мл</span> сливочный ликёр · <span>15 мл</span> трипл сек · слоистый шот</div>
+                        <div class="price-tag">≈ 150 ₽</div>
+                    </div>
+
+                    <div class="cocktail">
+                        <div class="cocktail-name">
+                            Космополитен
+                            <span class="flavors">
+                                <span class="flavor-tag" title="Ягодный">🍒</span>
+                                <span class="flavor-tag" title="Кислый">🍋</span>
+                                <span class="flavor-tag" title="Фруктовый">🍊</span>
+                                <span class="flavor-tag" title="Сладкий">🍯</span>
+                            </span>
+                        </div>
+                        <div class="ingredients"><span>40 мл</span> водка · <span>15 мл</span> трипл сек · <span>15 мл</span> клюквенный сок · <span>10 мл</span> лайм · апельсиновая цедра</div>
+                        <div class="price-tag">≈ 195 ₽</div>
+                    </div>
+                </div>
+
+                <!-- СПЕЦИАЛЬНЫЙ ГОСТЬ -->
+                <div class="category">
+                    <h2>🦋 Специальный гость</h2>
+
+                    <div class="cocktail">
+                        <div class="cocktail-name">
+                            Клитория
+                            <span class="flavors">
+                                <span class="flavor-tag" title="Цветочный">🌸</span>
+                                <span class="flavor-tag" title="Кислый">🍋</span>
+                                <span class="flavor-tag" title="Сладкий">🍯</span>
+                                <span class="flavor-tag" title="Меняет цвет">✨</span>
+                            </span>
+                        </div>
+                        <div class="ingredients"><span>50 мл</span> джин · <span>60 мл</span> настой клитории · <span>25 мл</span> лайм · <span>15 мл</span> сахарный сироп · содовая</div>
+                        <div class="price-tag">≈ 245 ₽</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ЛЕГЕНДА -->
+            <div class="legend">
+                <div class="legend-item" onclick="showFlavorList('травянистый')"><span>🌵</span> <span>травянистый</span></div>
+                <div class="legend-item" onclick="showFlavorList('острый')"><span>🔥</span> <span>острый</span></div>
+                <div class="legend-item" onclick="showFlavorList('горький')"><span>😖</span> <span>горький</span></div>
+                <div class="legend-item" onclick="showFlavorList('кислый')"><span>🍋</span> <span>кислый</span></div>
+                <div class="legend-item" onclick="showFlavorList('сладкий')"><span>🍯</span> <span>сладкий</span></div>
+                <div class="legend-item" onclick="showFlavorList('солёный')"><span>🧂</span> <span>солёный</span></div>
+                <div class="legend-item" onclick="showFlavorList('фруктовый')"><span>🍊</span> <span>фруктовый</span></div>
+                <div class="legend-item" onclick="showFlavorList('ягодный')"><span>🍒</span> <span>ягодный</span></div>
+                <div class="legend-item" onclick="showFlavorList('кофейный')"><span>☕</span> <span>кофейный</span></div>
+                <div class="legend-item" onclick="showFlavorList('сливочный')"><span>🥛</span> <span>сливочный</span></div>
+                <div class="legend-item" onclick="showFlavorList('ореховый')"><span>🌰</span> <span>ореховый</span></div>
+                <div class="legend-item" onclick="showFlavorList('пряный')"><span>🌶️</span> <span>пряный</span></div>
+                <div class="legend-item" onclick="showFlavorList('имбирный')"><span>🫚</span> <span>имбирный</span></div>
+                <div class="legend-item" onclick="showFlavorList('тропический')"><span>🍍</span> <span>тропический</span></div>
+                <div class="legend-item" onclick="showFlavorList('цветочный')"><span>🌸</span> <span>цветочный</span></div>
+                <div class="legend-item" onclick="showFlavorList('пивной')"><span>🍺</span> <span>пивной</span></div>
+                <div class="legend-item" onclick="showFlavorList('меняет цвет')"><span>✨</span> <span>меняет цвет</span></div>
+            </div>
+
+            <!-- БЛОК ДЛЯ ВЫВОДА КОКТЕЙЛЕЙ ПО ВКУСУ -->
+            <div id="flavorList" class="flavor-list"></div>
+
+            <div class="special">
+                <span class="label">✦ Fire & Gold ✦</span>
+                <span class="item">коктейли с <span>чили</span> или <span>перцем</span></span>
+            </div>
+
+            <div class="footer">
+                <div>✦ Себестоимость без учёта льда</div>
+                <div class="signature">бармен • silverhand</div>
+            </div>
+            <div class="disclaimer">Цены март 2026</div>
+        </div>
+
+        <!-- СТРАНИЦА 2: ЗАКУПКИ -->
+        <div id="shopping" class="tab-content shopping">
+            <h1>🛒 ЗАКУПОЧНЫЙ ЛИСТ</h1>
+            <div class="subhead">средние цены март 2026</div>
+
+            <button class="reset-button" onclick="resetPurchases()">🔄 Сбросить отметки</button>
+
+            <div class="shopping-grid">
+                <!-- АЛКОГОЛЬ -->
+                <div class="shopping-category">
+                    <h2>🥃 Крепкий алкоголь</h2>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="1500">
+                        <div class="shopping-item-header">
+                            <h3>Абсент</h3>
+                            <div class="price">1500 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">500 мл. Для Зелёной феи.</div>
+                        <div class="used-in"><span>Зелёная фея</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="1250">
+                        <div class="shopping-item-header">
+                            <h3>Белый ром</h3>
+                            <div class="price">1250 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">700 мл. Для Зелёной феи, Long Island.</div>
+                        <div class="used-in"><span>Зелёная фея</span><span>Long Island</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="1200">
+                        <div class="shopping-item-header">
+                            <h3>Сливочный ликёр</h3>
+                            <div class="price">1200 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">700 мл. Для бомбы и B52.</div>
+                        <div class="used-in"><span>Авто-бомба</span><span>B52</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="750">
+                        <div class="shopping-item-header">
+                            <h3>Блю Кюрасао</h3>
+                            <div class="price">750 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">500 мл. Для Лагуны и Феи.</div>
+                        <div class="used-in"><span>Голубая лагуна</span><span>Зелёная фея</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="1100">
+                        <div class="shopping-item-header">
+                            <h3>Дынный ликёр</h3>
+                            <div class="price">1100 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">500 мл. Для Зелёной феи.</div>
+                        <div class="used-in"><span>Зелёная фея</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="325">
+                        <div class="shopping-item-header">
+                            <h3>Красное вино</h3>
+                            <div class="price">325 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">375 мл. Для New York Sour.</div>
+                        <div class="used-in"><span>New York Sour</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="2500">
+                        <div class="shopping-item-header">
+                            <h3>Текила бланко</h3>
+                            <div class="price">2500 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">700 мл. Основа для текильных.</div>
+                        <div class="used-in"><span>Margarita</span><span>Paloma</span><span>Johnny</span><span>Фея</span><span>Long Island</span></div>
+                    </div>
+                </div>
+
+                <!-- ПИВО -->
+                <div class="shopping-category">
+                    <h2>🍺 Пиво</h2>
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="200">
+                        <div class="shopping-item-header">
+                            <h3>Стаут (для бомбы)</h3>
+                            <div class="price">200 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">500 мл. Для Автомобильной бомбы.</div>
+                        <div class="used-in"><span>Авто-бомба</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="150">
+                        <div class="shopping-item-header">
+                            <h3>Лагер / IPA</h3>
+                            <div class="price">150 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">500 мл. Для Johnny Silverhand.</div>
+                        <div class="used-in"><span>Johnny Silverhand</span></div>
+                    </div>
+                </div>
+
+                <!-- СИРОПЫ И БАКАЛЕЯ -->
+                <div class="shopping-category">
+                    <h2>🍯 Сиропы и бакалея</h2>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="375">
+                        <div class="shopping-item-header">
+                            <h3>Миндальный сироп</h3>
+                            <div class="price">375 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">250 мл. Для Май Тай.</div>
+                        <div class="used-in"><span>Май Тай</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="200">
+                        <div class="shopping-item-header">
+                            <h3>Сахарный сироп</h3>
+                            <div class="price">200 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">250 мл. Для многих коктейлей.</div>
+                        <div class="used-in"><span>Old Fashioned</span><span>NY Sour</span><span>Whiskey Sour</span><span>Johnny</span><span>Gimlet</span><span>Май Тай</span><span>Клитория</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="850">
+                        <div class="shopping-item-header">
+                            <h3>Ангостура биттер</h3>
+                            <div class="price">850 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">100 мл. На годы.</div>
+                        <div class="used-in"><span>Old Fashioned</span><span>Johnny</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="50">
+                        <div class="shopping-item-header">
+                            <h3>Соль (для ободков)</h3>
+                            <div class="price">50 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">Пачка. Для Margarita и Paloma.</div>
+                        <div class="used-in"><span>Margarita</span><span>Paloma</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="100">
+                        <div class="shopping-item-header">
+                            <h3>Чили-порошок</h3>
+                            <div class="price">100 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">Упаковка. Для Johnny Silverhand.</div>
+                        <div class="used-in"><span>Johnny</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="50">
+                        <div class="shopping-item-header">
+                            <h3>Перец чили свежий</h3>
+                            <div class="price">50 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">2 шт. Украшение.</div>
+                        <div class="used-in"><span>Johnny</span></div>
+                    </div>
+                </div>
+
+                <!-- НАПИТКИ -->
+                <div class="shopping-category">
+                    <h2>🧃 Напитки</h2>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="160">
+                        <div class="shopping-item-header">
+                            <h3>Имбирный эль</h3>
+                            <div class="price">160 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">500 мл.</div>
+                        <div class="used-in"><span>Jäger Mule</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="140">
+                        <div class="shopping-item-header">
+                            <h3>Грейпфрутовая сода</h3>
+                            <div class="price">140 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">500 мл.</div>
+                        <div class="used-in"><span>Paloma</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="115">
+                        <div class="shopping-item-header">
+                            <h3>Кола</h3>
+                            <div class="price">115 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">1 л.</div>
+                        <div class="used-in"><span>Long Island</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="75">
+                        <div class="shopping-item-header">
+                            <h3>Содовая</h3>
+                            <div class="price">75 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">500 мл.</div>
+                        <div class="used-in"><span>Клитория</span><span>Paloma</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="160">
+                        <div class="shopping-item-header">
+                            <h3>Энергетик</h3>
+                            <div class="price">160 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">250 мл.</div>
+                        <div class="used-in"><span>Зелёная фея</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="250">
+                        <div class="shopping-item-header">
+                            <h3>Клюквенный сок</h3>
+                            <div class="price">250 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">1 л.</div>
+                        <div class="used-in"><span>Космополитен</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="120">
+                        <div class="shopping-item-header">
+                            <h3>Лимонад/спрайт</h3>
+                            <div class="price">120 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">1 л.</div>
+                        <div class="used-in"><span>Голубая лагуна</span></div>
+                    </div>
+                </div>
+
+                <!-- ФРУКТЫ -->
+                <div class="shopping-category">
+                    <h2>🍋 Фрукты</h2>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="200">
+                        <div class="shopping-item-header">
+                            <h3>Лайм</h3>
+                            <div class="price">200 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">5-6 шт.</div>
+                        <div class="used-in"><span>Margarita</span><span>Paloma</span><span>Gimlet</span><span>Май Тай</span><span>Johnny</span><span>Jäger</span><span>Клитория</span><span>Космо</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="100">
+                        <div class="shopping-item-header">
+                            <h3>Лимон</h3>
+                            <div class="price">100 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">3-4 шт.</div>
+                        <div class="used-in"><span>NY Sour</span><span>Whiskey Sour</span><span>White Lady</span><span>Фея</span><span>Long Island</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="75">
+                        <div class="shopping-item-header">
+                            <h3>Апельсин</h3>
+                            <div class="price">75 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">1-2 шт.</div>
+                        <div class="used-in"><span>Old Fashioned</span><span>Negroni</span><span>Космо</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="75">
+                        <div class="shopping-item-header">
+                            <h3>Мята</h3>
+                            <div class="price">75 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">Пучок.</div>
+                        <div class="used-in"><span>Май Тай</span></div>
+                    </div>
+                </div>
+
+                <!-- ОСТАЛЬНОЕ -->
+                <div class="shopping-category">
+                    <h2>🧊 Остальное</h2>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="200">
+                        <div class="shopping-item-header">
+                            <h3>Лёд</h3>
+                            <div class="price">200 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">2-4 пакета.</div>
+                        <div class="used-in"><span>Все</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="300">
+                        <div class="shopping-item-header">
+                            <h3>Цветы клитории</h3>
+                            <div class="price">300 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">50 г.</div>
+                        <div class="used-in"><span>Клитория</span></div>
+                    </div>
+
+                    <div class="shopping-item" onclick="togglePurchased(this)" data-price="120">
+                        <div class="shopping-item-header">
+                            <h3>Яйца</h3>
+                            <div class="price">120 ₽</div>
+                        </div>
+                        <div class="shopping-item-desc">10 шт.</div>
+                        <div class="used-in"><span>NY Sour</span><span>Whiskey Sour</span><span>White Lady</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="total-sum">
+                <span id="totalAmount">≈ 10500–11500 ₽</span> всего к покупке
+            </div>
+
+            <div class="purchased-sum">
+                🛒 Куплено: <span id="purchasedAmount">0 ₽</span>
+            </div>
+
+            <div class="footer">
+                <div>✦ В баре уже есть: виски, джин, трипл сек, тёмный ром, вермут, Jäger, кофейный, водка</div>
+                <div class="signature">shopping list</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabName).classList.add('active');
+        evt.currentTarget.classList.add('active');
+
+        if (tabName === 'shopping') {
+        calculateTotals();
+        }
+        }
+
+        function togglePurchased(element) {
+        element.classList.toggle('purchased');
+        calculateTotals();
+        }
+
+        function resetPurchases() {
+        document.querySelectorAll('.shopping-item').forEach(item => item.classList.remove('purchased'));
+        calculateTotals();
+        }
+
+        function calculateTotals() {
+        const items = document.querySelectorAll('.shopping-item');
+        let total = 0;
+        let purchased = 0;
+
+        items.forEach(item => {
+        const price = parseInt(item.getAttribute('data-price') || 0);
+        total += price;
+        if (item.classList.contains('purchased')) {
+        purchased += price;
+        }
+        });
+
+        const totalElement = document.getElementById('totalAmount');
+        const purchasedElement = document.getElementById('purchasedAmount');
+
+        if (totalElement) {
+        totalElement.textContent = '≈ ' + total.toLocaleString('ru-RU') + ' ₽';
+        }
+
+        if (purchasedElement) {
+        purchasedElement.textContent = purchased.toLocaleString('ru-RU') + ' ₽';
+        }
+        }
+
+        function showFlavorList(flavor) {
+        const flavorMap = {
+        'травянистый': ['Gimlet', 'White Lady', 'Negroni', 'Зелёная фея'],
+        'острый': ['Johnny Silverhand'],
+        'горький': ['Old Fashioned', 'Negroni', 'Johnny Silverhand', 'Espresso Martini'],
+        'кислый': ['New York Sour', 'Whiskey Sour', 'Margarita', 'Paloma', 'Johnny Silverhand', 'Gimlet', 'White Lady', 'Зелёная фея', 'Long Island', 'Космополитен', 'Клитория'],
+        'сладкий': ['Old Fashioned', 'New York Sour', 'Whiskey Sour', 'Margarita', 'Paloma', 'Johnny Silverhand', 'Май Тай', 'Голубая лагуна', 'Gimlet', 'White Lady', 'Зелёная фея', 'Espresso Martini', 'Long Island', 'Автомобильная бомба', 'B52', 'Космополитен', 'Клитория'],
+        'солёный': ['Margarita', 'Paloma'],
+        'фруктовый': ['Paloma', 'Голубая лагуна', 'B52', 'Космополитен'],
+        'ягодный': ['New York Sour', 'Космополитен'],
+        'кофейный': ['Espresso Martini', 'Автомобильная бомба', 'B52'],
+        'сливочный': ['Автомобильная бомба', 'B52'],
+        'ореховый': ['Май Тай'],
+        'пряный': ['Old Fashioned', 'Whiskey Sour', 'Johnny Silverhand', 'Negroni', 'Jäger Mule', 'Long Island', 'Зелёная фея'],
+        'имбирный': ['Jäger Mule'],
+        'тропический': ['Май Тай'],
+        'цветочный': ['White Lady', 'Клитория'],
+        'пивной': ['Автомобильная бомба'],
+        'меняет цвет': ['Клитория']
+        };
+
+        const cocktails = flavorMap[flavor] || [];
+
+        const listDiv = document.getElementById('flavorList');
+
+        if (cocktails.length > 0) {
+        let html = `<h3>🍸 Коктейли со вкусом «${flavor}»</h3><ul>`;
+        cocktails.sort().forEach(cocktail => {
+        html += `<li><span>•</span> ${cocktail}</li>`;
+        });
+        html += '</ul>';
+        listDiv.innerHTML = html;
+        listDiv.classList.add('active');
+        } else {
+        listDiv.innerHTML = `<h3>🍸 Коктейли со вкусом «${flavor}»</h3><p>Нет коктейлей с этим вкусом</p>`;
+        listDiv.classList.add('active');
+        }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+        calculateTotals();
+        });
+    </script>
+</body>
+</html>
